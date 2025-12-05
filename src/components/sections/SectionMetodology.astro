@@ -1,0 +1,32 @@
+---
+// Components
+import SectionContainer from "./SectionContainer.astro";
+import SectionTitle from "./SectionTitle.astro";
+import Step from '@components/Step.astro';
+
+// Icons
+import iconPlanCyan from '@assets/icons/icon-planificacion-cyan.svg';
+import iconPlanWhite from '@assets/icons/icon-planificacion-white.svg';
+import iconExecutionCyan from '@assets/icons/icon-ejecucion-cyan.svg';
+import iconExecutionWhite from '@assets/icons/icon-ejecucion-white.svg';
+import iconTrackingCyan from '@assets/icons/icon-seguimiento-cyan.svg';
+import iconTrackingWhite from '@assets/icons/icon-seguimiento-white.svg';
+import iconOptimizationCyan from '@assets/icons/icon-optimizacion-cyan.svg';
+import iconOptimizationWhite from '@assets/icons/icon-optimizacion-white.svg';
+
+const steps = [
+  { number: 1, title: "Planificación", description: "Estrategia pensada desde datos y objetivos.", iconCyan: iconPlanCyan, iconWhite: iconPlanWhite },
+  { number: 2, title: "Ejecución", description: "Implementamos sin improvisar. Todo se diseña con lógica comercial.", iconCyan: iconExecutionCyan, iconWhite: iconExecutionWhite },
+  { number: 3, title: "Seguimiento", description: "Métricas en tiempo real, control constante.", iconCyan: iconTrackingCyan, iconWhite: iconTrackingWhite },
+  { number: 4, title: "Optimización", description: "Lo que ya funciona, lo mejoramos. Así multiplicamos los resultados.", iconCyan: iconOptimizationCyan, iconWhite: iconOptimizationWhite },
+];
+---
+
+<SectionContainer>
+  <SectionTitle content="Nuestra metodología: 4 pasos para resultados reales" />
+  <section class="grid grid-rows-4 md:flex items-start md:items-stretch">
+    {steps.map(step => (
+      <Step {...step} />
+    ))}
+  </section>
+</SectionContainer>

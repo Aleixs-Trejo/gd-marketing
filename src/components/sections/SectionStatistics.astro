@@ -1,0 +1,25 @@
+---
+// Components
+import SectionTitle from "./SectionTitle.astro";
+
+import StatisticsCard from "@components/StatisticsCard.astro";
+
+const statistics = [
+  { prefix: "+", count: 10, description: "Marcas potenciadas" },
+  { prefix: "+", count: 350, suffix: "%", description: "Aumento promedio de ventas en campañas de 30 días" },
+  { count: 95, suffix: "%", description: "Satisfacción de clientes" },
+  { count: 100, suffix: "%", description: "De servicios personalizados" },
+]
+---
+
+<section class="section__container py-min-4r-20dvh flex justify-center items-center md:gap-12">
+  <div class="w-9/10 max-w-5xl mx-auto flex flex-col gap-6 overflow-hidden">
+    <SectionTitle
+      content="Algunos de nuestros números"
+    />
+    <section class="w-full mx-auto grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {statistics.map(stat => <StatisticsCard {...stat} />)}
+    </section>
+  </div>
+</section>
+</SectionContainer>

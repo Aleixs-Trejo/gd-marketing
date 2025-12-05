@@ -1,0 +1,21 @@
+---
+import Step from './Step.astro';
+
+import iconCode from '@assets/icons/icon-code-turquoise.svg';
+
+const steps = [
+  { number: 1, title: "Planificación", description: "Estrategia pensada desde datos y objetivos", icon: iconCode },
+  { number: 2, title: "Ejecución", description: "Implementamos sin improvisar. Todo se diseña con lógica comercial", icon: iconCode },
+  { number: 3, title: "Seguimiento", description: "Métricas en tiempo real, control constante", icon: iconCode },
+  { number: 4, title: "Optimización", description: "Lo que ya funciona, lo mejoramos. Así multiplicamos los resultados", icon: iconCode },
+]
+---
+
+<div class="grid grid-rows-4 md:flex items-start md:items-stretch md:gap-8">
+  {steps.map(step => (
+    <div class="flex md:flex-col w-full h-full">
+      <div class="hidden md:block text-white font-bold text-clamp-paragraph">{step.number}</div>
+      <Step {...step} />
+    </div>
+  ))}
+</div>

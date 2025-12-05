@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  text: string;
+  classAditional?: string;
+}
+
+const { href, text, classAditional } = Astro.props;
+--- 
+
+<li class="nav__item flex">
+  <a
+    href={href}
+    class={`nav__link px-4 py-2 text-sm font-medium font-family-primary rounded-4xl flex items-center gap-2 transition-colors duration-300 w-full hover:bg-zinc-800 ${classAditional ?? ''}`}
+  >
+    {text}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 -960 960 960"
+      fill="#fff"
+      class="transform rotate-90 pointer-events-none"
+    >
+      <path
+        d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z"/>
+    </svg>
+  </a>
+</li>

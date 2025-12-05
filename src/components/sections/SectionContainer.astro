@@ -1,0 +1,16 @@
+---
+interface Props {
+  classAditional?: string;
+  id?: string;
+}
+
+const { classAditional, id } = Astro.props;
+---
+
+<section class="flex justify-center items-center min-h-min-h-40r-100dvh py-min-4r-20dvh overflow-hidden section__container" id={id}>
+  <div class="w-9/10 max-w-7xl mx-auto">
+    <div class={`flex flex-col gap-8 ${classAditional ? classAditional : ''}`}>
+      <slot />
+    </div>
+  </div>
+</section>

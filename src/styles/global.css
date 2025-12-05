@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  /* Spacing */
+  --spacing-header-height: 5.5rem;
+  
+  --spacing-min-h-40r-100dvh: min(40rem, 100dvh);
+  --spacing-min-4r-20dvh: min(4rem, 20dvh);
+  --spacing-max-gap-4vw-2r: max(1.5rem, 4dvw);
+  --spacing-clamp-4-10-6: clamp(4rem, 10vw, 6rem);
+  --spacing-clamp-6-10-8: clamp(6rem, 10vw, 8rem);
+
+  /* Font size */
+  --text-clamp-title: clamp(1.2rem, 4vw, 2.25rem);
+  --text-clamp-section: clamp(1.25rem, 4.15vw, 2.75rem);
+  --text-clamp-strong: clamp(1.5rem, 5.15vw, 3.75rem);
+  --text-clamp-title-card: clamp(0.93rem, 2.25vw, 1.5rem);
+  --text-clamp-paragraph: clamp(0.875rem, 1.75vw, 1.125rem);
+
+  /* Colors */
+  --color-primary: #00faf8;
+
+  /* Font family */
+  --font-family-primary: 'Montserrat', sans-serif;
+
+  /* Animations */
+  --animate-pulse-primary: pulsePrimary 2s ease-in-out infinite;
+
+  @keyframes pulsePrimary {
+    0%,
+    100% {
+      transform: scale(1) translateY(0);
+      box-shadow: unset;
+    }
+    50% {
+      transform: scale(1.1) translateY(-10%);
+      box-shadow: 1px 1px 14px -6px #32d95188;
+    }
+  }
+
+  @keyframes wave {
+    50% {
+      transform: scale(0.9);
+    }
+  }
+}
+
+body:has(.nav__container--active) {
+  @apply overflow-hidden;
+}
+
+.nav__container {
+  @apply absolute inset-0 h-dvh bg-zinc-900 py-6 flex flex-col gap-12 transform -translate-x-full transition-transform duration-500 ease-in-out lg:static lg:p-0 lg:translate-x-0 lg:bg-transparent lg:h-max;
+
+  &.nav__container--active {
+    @apply translate-x-0
+  }
+}
+
+.nav__item:first-child a svg {
+  @apply hidden;
+}
+
+.nav__link {
+  @apply text-white justify-between;
+
+  &.nav__link--active {
+    @apply text-primary bg-zinc-700;
+  }
+}
+
+.section__container:first-child {
+  @apply pt-header-height;
+}
+
+.section__container:nth-child(even) {
+  @apply bg-zinc-900;
+}
+
+.card__business {
+  & div {
+    @apply m-auto h-full;
+  }
+
+  &:last-child {
+    @apply mx-auto md:col-span-2 md:col-start-1 md:w-1/2 lg:w-full lg:col-span-1 lg:col-start-2;
+  }
+}
+
+.step__container:first-child .step__content {
+  @apply md:before:border-transparent;
+}
+
+.step__container:last-child .step__content {
+  @apply after:border-transparent;
+}
+
+.form__group {
+  @apply bg-zinc-700 rounded-lg w-full flex overflow-hidden;
+}
+
+.form__input {
+  @apply w-full rounded-lg px-3 py-2 text-white;
+
+  &::placeholder {
+    @apply text-gray-200 text-xs;
+  }
+}
+
+.checkbox__container {
+  @apply flex items-center gap-2;
+}
+
+.form__label {
+  @apply text-gray-200 text-sm font-normal leading-4;
+
+  & a {
+    @apply text-white font-bold;
+  }
+}
+
+.input__checkbox:checked ~ .checkmark {
+  @apply after:block;
+}
+
+.checkmark::after {
+  @apply absolute inset-0 border-b-2 border-r-2 border-b-primary border-r-primary w-1/2 h-8/10 transform translate-x-1 rotate-30;
+}
+
+.anim-fade-up {
+  @apply transform transition-all duration-500;
+}

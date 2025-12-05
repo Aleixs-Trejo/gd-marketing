@@ -1,0 +1,98 @@
+---
+// Img
+import logo from '@assets/icons/logo-white.svg';
+
+// Icons
+import iconPhone from '@assets/icons/icon-phone-cyan.svg';
+import iconEmail from '@assets/icons/icon-email-cyan.svg';
+import iconLocation from '@assets/icons/icon-location-cyan.svg';
+import iconInstagram from '@assets/icons/icon-instagram-cyan.svg';
+import iconFacebook from '@assets/icons/icon-facebook-cyan.svg';
+import iconTiktok from '@assets/icons/icon-tiktok-cyan.svg';
+import iconWhatsapp from '@assets/icons/icon-whatsapp-cyan.svg';
+---
+
+<footer class="section__container py-min-4r-20dvh flex justify-center items-center">
+  <div class="w-9/10 max-w-7xl mx-auto flex flex-col">
+    <div class="flex flex-col">
+      <div class="w-full border-b-2 border-b-gray-300 pb-12">
+        <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-6 overflow-hidden">
+          <div class="flex flex-col gap-6 md:flex-row md:w-0 md:basis-1/2 md:gap-max-gap-4vw-2r">
+            <a
+              href="#home"
+              class="w-clamp-6-10-8 h-max flex justify-center items-center md:shrink-0"
+              draggable="false"
+            >
+              <img
+                src={logo.src}
+                alt="Logo GD"
+                class="w-full h-auto object-contain object-center pointer-events-none"
+              />
+            </a>
+            <div class="flex flex-col gap-3">
+              <h3 class="font-semibold text-white text-xl leading-4">Legales</h3>
+              <nav>
+                <ul class="flex flex-col gap-1">
+                  <li class="flex">
+                    <a href="#" class="text-white text-sm">Política de Privacidad</a>
+                  </li>
+                  <li class="flex">
+                    <a href="#" class="text-white text-sm">Términos y Condiciones</a>
+                  </li>
+                  <li class="flex">
+                    <a href="#" class="text-white text-sm">Política de Cookies</a>
+                  </li>
+                  <li class="flex">
+                    <a href="#" class="text-white text-sm">Política de términos y condiciones de contratación</a>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <img src={iconEmail.src} alt="Email" class="w-4 object-cover object-center" />
+                    <a href="#" class="text-white text-sm">Libro de reclamaciones</a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+          <div class="flex flex-col gap-8 md:flex-row md:gap-4 md:w-0 md:basis-1/2 md:justify-between">
+            <div class="flex flex-col gap-2">
+              <h3 class="font-semibold text-white text-xl leading-4">Contacto</h3>
+              <div class="flex items-center gap-2">
+                <img src={iconPhone.src} alt="Phone" class="w-4 h-auto object-cover object-center" />
+                <span class="text-white text-sm">+51987654321</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <img src={iconEmail.src} alt="Phone" class="w-4 h-auto object-cover object-center" />
+                <span class="text-white text-sm">soporte@gdmarketing.pe</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <img src={iconLocation.src} alt="Phone" class="w-4 h-auto object-cover object-center" />
+                <span class="text-white text-sm">Lima, Perú</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="font-semibold text-white text-xl leading-4">Síguenos en:</h3>
+              <div class="flex items-center gap-1">
+                <a href="#" class="flex">
+                  <img src={iconInstagram.src} alt="Instagram" class="w-6 h-auto object-cover object-center" />
+                </a>
+                <a href="#" class="flex">
+                  <img src={iconFacebook.src} alt="Facebook" class="w-6 h-auto object-cover object-center" />
+                </a>
+                <a href="#" class="flex">
+                  <img src={iconTiktok.src} alt="Tiktok" class="w-6 h-auto object-cover object-center" />
+                </a>
+                <a href="#" class="flex">
+                  <img src={iconWhatsapp.src} alt="Whatsapp" class="w-6 h-auto object-cover object-center" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 md:flex-row md:justify-between items-start py-4">
+        <span class="text-gray-300 text-xs">GD MARKETING PERU S.A.C. - RUC 20123456789</span>
+        <span class="text-gray-300 text-xs">GD AGENCIA DE MARKETING © 2025. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </div>
+</footer>

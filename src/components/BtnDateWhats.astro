@@ -1,0 +1,29 @@
+---
+// Img
+import iconWhats from "@assets/icons/icon-whatsapp-white.svg";
+---
+
+<div
+  class="flex items-center gap-2 justify-end fixed bottom-4 right-4 inset-x-0 w-full px-2 mx-auto"
+>
+  <a
+    href="#contact"
+    class="inline-block w-max max-w-full px-6 py-2 font-semibold text-center border-1 border-primary transition-colors duration-300 bg-primary rounded-xl text-zinc-900"
+    draggable="false"
+  >
+    Agendar una Cita
+  </a>
+  <a
+    href="#"
+    rel="noopener noreferrer"
+    target="_blank"
+    class="flex justify-center items-center aspect-square w-10 h-10 rounded-lg bg-green-600"
+    draggable="false"
+  >
+    <img
+      src={iconWhats.src}
+      alt="Logo Whatsapp"
+      class="object-cover object-center aspect-square rounded-full pointer-events-none"
+    />
+  </a>
+</div>

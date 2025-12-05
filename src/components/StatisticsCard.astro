@@ -1,0 +1,21 @@
+---
+interface Props {
+  prefix?: string;
+  count: number;
+  suffix?: string;
+  description: string;
+}
+
+const { prefix, count, suffix, description } = Astro.props;
+---
+
+<article class="p-2 anim-fade-up">
+  <div class="flex flex-col items-center justify-center text-center overflow-hidden h-auto">
+    <div class="text-center">
+      {prefix && <span class="text-clamp-strong font-bold text-primary select-none">{prefix}</span>}
+      <span class="text-clamp-strong font-bold text-primary select-none" data-count={count}>0</span>
+      {suffix && <span class="text-clamp-strong font-bold text-primary select-none">{suffix}</span>}
+    </div>
+    <p class="text-white text-pretty md:text-clamp-paragraph leading-4 select-none">{description}</p>
+  </div>
+</article>

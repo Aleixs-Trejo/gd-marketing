@@ -1,0 +1,38 @@
+---
+// Components
+import PrincipalCard from '@components/PrincipalCard.astro';
+
+import SectionContainer from './SectionContainer.astro';
+import SectionTitle from './SectionTitle.astro';
+
+// Icons
+import iconMarketing from '@assets/icons/icon-plandemarketing-cyan.svg';
+import iconBranding from '@assets/icons/icon-branding-cyan.svg';
+import iconWeb from '@assets/icons/icon-desarrolloweb-cyan.svg';
+import iconMedia from '@assets/icons/icon-socialmedia-cyan.svg';
+import iconCc from '@assets/icons/icon-creaciondecontenido-cyan.svg';
+import iconSeo from '@assets/icons/icon-seo-cyan.svg';
+import iconSales from '@assets/icons/icon-canaldeventas-cyan.svg';
+
+// Content
+const metodology = [
+  { title: "Plan de Marketing Digital", description: "Tenemos todas las áreas bajo un solo equipo.", icon: iconMarketing },
+  { title: "Branding & Diseño Gráfico", description: "Creamos marcas con identidad fuerte, coherente y visualmente poderosa.", icon: iconBranding },
+  { title: "Diseño y Desarrollo Web", description: "Sitios modernos, funcionales y alineados a objetivos comerciales.", icon: iconWeb },
+  { title: "Publicidad Digital (Meta, TikTok, Google Ads, etc.)", description: "Anuncios estratégicos, medibles y diseñados para escalar ventas.", icon: iconMedia },
+  { title: "Gestión de Redes & Contenido", description: "Presencia digital activa y poderosa con contenido diseñado para conectar.", icon: iconCc },
+  { title: "SEO", description: "Posicionamiento orgánico para captar más sin invertir constantemente.", icon: iconSeo },
+  { title: "Optimización de Canales de Ventas", description: "Adaptamos la estructura comercial para escalar sin perder rentabilidad.", icon: iconSales },
+]
+---
+
+<SectionContainer classAditional="md:gap-12" id="services">
+  <SectionTitle
+    content="¿En qué áreas actuamos para impulsar tu negocio?"
+  />
+  <section class="w-full mx-auto grid gap-6 md:grid-cols-2 md:grid-rows-4 lg:grid-rows-3 lg:grid-cols-3">
+    {metodology.map(metodology => (
+      <PrincipalCard {...metodology} classAditional='card__business' />
+    ))}
+  </section>
+</SectionContainer>

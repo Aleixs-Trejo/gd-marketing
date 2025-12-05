@@ -1,0 +1,14 @@
+---
+interface Props {
+  content: string;
+}
+
+const { content } = Astro.props;
+---
+
+<div class="text-clamp-section flex flex-col gap-1.5 items-center text-center select-none anim-fade-up">
+  <h2 class="font-bold text-pretty text-white">{content}</h2>
+  <div class="flex items-center justify-center gap-1">
+    <slot />
+  </div>
+</div>

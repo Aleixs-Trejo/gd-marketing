@@ -1,0 +1,19 @@
+---
+interface Props {
+  icon: { src: string };
+  title: string;
+  description: string;
+}
+
+const { icon, title, description } = Astro.props;
+---
+
+<article class="rounded-2xl border-1 border-solid border-primary p-6 anim-fade-up">
+  <div class="flex flex-col items-center justify-center text-center overflow-hidden h-auto">
+    <figure class="flex justify-center items-center w-12 h-12 aspec-square select-none">
+      <img src={icon.src} alt="Icon" class="pointer-events-none" />
+    </figure>
+    <h4 class="font-normal text-primary md:text-clamp-paragraph select-none">{title}</h4>
+    <p class="text-white text-pretty md:text-clamp-paragraph select-none">{description}</p>
+  </div>
+</article>

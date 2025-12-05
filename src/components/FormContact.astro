@@ -1,0 +1,67 @@
+---
+import SectionTitle from '@sections/SectionTitle.astro';
+import Checkbox from './Checkbox.astro';
+
+interface Props {
+  classAditionalForm?: string;
+  classAditionalInput?: string;
+  classAditionalButton?: string;
+  title?: string;
+}
+
+const { classAditionalForm, classAditionalInput, classAditionalButton, title } = Astro.props;
+---
+
+<form class=`rounded-xl p-4 backdrop-blur-sm w-full max-w-xl mx-auto anim-fade-up ${classAditionalForm ? classAditionalForm : ''}`>
+  {title && <SectionTitle content={title} />}
+  <div class="flex flex-col gap-4">
+    <div class="form__group">
+      <input
+        type="text"
+        id="name"
+        name="nombres"
+        class=`form__input ${classAditionalInput ? classAditionalInput : ''}`
+        placeholder="Nombres y Apellidos"
+        required
+      />
+    </div>
+    <div class="form__group">
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form__input"
+        placeholder="Correo Electrónico"
+        required
+      />
+    </div>
+    <div class="form__group">
+      <input
+        type="tel"
+        id="cellphone"
+        name="cellphone"
+        class="form__input"
+        placeholder="Número de contacto"
+        required
+      />
+    </div>
+    <div class="form__group">
+      <select name="subject" id="select-subject" class="text-gray-200 w-full rounded-sm text-xs p-[11px] bg-zinc-700">
+        <option value="" selected disabled>Área de interés</option>
+        <option value="1">Opción 1</option>
+        <option value="2">Opción 2</option>
+        <option value="3">Opción 3</option>
+        <option value="4">Opción 4</option>
+      </select>
+    </div>
+    <div class="flex flex-col gap-2 rounded-none">
+      <div class="checkbox__container">
+        <Checkbox label="He leído y acepto las Políticas de Privacidad" forHtml='politicas' anchor="Políticas de Privacidad." href="#" />
+      </div>
+      <div class="checkbox__container">
+        <Checkbox label="Autorizo el envío de información comercial" forHtml='informacion' />
+      </div>
+    </div>
+    <button type="submit" class=`bg-primary color-white rounded-2xl border-none p-2 text-center font-bold text-md ${classAditionalButton ? classAditionalButton : ''}`>Enviar</button>
+  </div>
+</form>

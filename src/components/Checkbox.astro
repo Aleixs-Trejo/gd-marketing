@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  forHtml?: string;
+  anchor?: string;
+  href?: string;
+}
+
+const { label, forHtml, anchor, href } = Astro.props;
+---
+
+<label class="relative cursor-pointer text-lg group flex items-center gap-2" for={forHtml}>
+  <input
+    type="checkbox"
+    class="input__checkbox hidden"
+    id={forHtml}
+    required
+  />
+  <div
+    class="checkmark relative flex items-center justify-center w-4 h-4 aspect-square border-1 border-solid border-gray-400 bg-black transition-colors duration-300 ease-in-out group-hover:bg-zinc-900 rounded-xs">
+  </div>
+  <span class="text-white text-sm">{label} {anchor && <a href={href} class="font-bold">{anchor}</a>}</span>
+</label>

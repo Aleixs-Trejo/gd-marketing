@@ -1,0 +1,115 @@
+---
+// Logo
+import logo from "@assets/icons/logo-white.svg";
+
+// Components
+import NavLink from "./NavLink.astro";
+---
+<header
+  class="header h-header-height black flex fixed inset-x-0 top-0 z-10 transform transition-transform duration-700 ease-in-out translate-y-0 bg-zinc-950"
+>
+  <div class="w-9/10 max-w-7xl mx-auto flex justify-between items-center">
+    <a href="/gd-marketing" class="flex items-center w-clamp-4-10-6 shrink-0" draggable="false">
+      <img
+        src={logo.src}
+        alt="Logo GD"
+        class="w-full h-auto object-contain object-center pointer-events-none"
+      />
+    </a>
+    <div class="nav__container">
+      <div class="flex justify-between items-center w-9/10 mx-auto lg:hidden">
+        <a href="/gd-marketing" class="flex items-center w-clamp-4-10-6 shrink-0">
+          <img
+            src={logo.src}
+            alt="Logo GD"
+            class="w-full h-auto object-contain object-center pointer-events-none"
+          />
+        </a>
+        <button
+          type="button"
+          class="btn__nav group cursor-pointer shrink-0 w-8 h-8 aspect-square rounded-lg bg-zinc-800 inline-block transition-colors duration-300 hover:bg-white lg:hidden"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="#fff"
+            class="m-auto transition-colors duration-300 group-hover:fill-zinc-800"
+          >
+            <path
+              d="M16.192 6.344L11.949 10.586 7.707 6.344 6.293 7.758 10.535 12 6.293 16.242 7.707 17.656 11.949 13.414 16.192 17.656 17.606 16.242 13.364 12 17.606 7.758z"
+            />
+          </svg>
+        </button>
+      </div>
+      <nav class="w-9/10 mx-auto lg:w-max">
+        <ul class="nav__list flex flex-col gap-2 lg:flex-row lg:p-2 lg:rounded-4xl lg:border-1 lg:border-zinc-800">
+          <NavLink href="#home" text="INICIO" classAditional="nav__link--active" />
+          <NavLink href="#services" text="SERVICIOS" />
+          <NavLink href="#works" text="TRABAJOS" />
+          <NavLink href="#pages" text="PÁGINAS" />
+        </ul>
+      </nav>
+    </div>
+    <a
+      href="#contact"
+      class="hidden px-8 py-3 border-1 font-medium font-family-primary text-xs border-primary text-white rounded-4xl transition-colors duration-300 hover:bg-primary hover:text-zinc-800 lg:inline-block"
+      >CONTÁCTANOS</a
+    >
+    <button
+      type="button"
+      class="btn__nav group cursor-pointer shrink-0 w-8 h-8 aspect-square rounded-lg bg-zinc-800 inline-block transition-colors duration-300 hover:bg-white lg:hidden"
+      draggable="false"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="#fff"
+        class="m-auto transition-colors duration-300 group-hover:fill-zinc-800"
+      >
+        <path d="M4 6H20V8H4zM4 11H20V13H4zM4 16H20V18H4z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const $header = document.querySelector('.header') as HTMLElement;
+    const $navContainer = document.querySelector('.nav__container') as HTMLDivElement;
+    const $btnsNav = document.querySelectorAll('.btn__nav') as NodeListOf<HTMLButtonElement>;
+
+    const $linksNav = document.querySelectorAll('.nav__link') as NodeListOf<HTMLAnchorElement>;
+
+    $btnsNav.forEach(btn => {
+      btn.addEventListener('click', () => {
+        $navContainer.classList.toggle('nav__container--active');
+      });
+    });
+
+    $linksNav.forEach(link => {
+      link.addEventListener('click', (e: MouseEvent) => {
+        const $navList = (e.currentTarget as HTMLAnchorElement)?.closest('.nav__list') as HTMLUListElement;
+        $navList.querySelectorAll('.nav__link').forEach(link => link.classList.remove('nav__link--active'));
+        (e.target as HTMLAnchorElement)?.classList.add('nav__link--active');
+        $navContainer.classList.remove('nav__container--active');
+      });
+    });
+
+    let lastScrollY = window.scrollY;
+    document.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY && currentScrollY > 0) {
+        // Desplazado hacia abajo
+        $header.classList.remove('translate-y-0');
+        $header.classList.add('-translate-y-full');
+      } else {
+        $header.classList.remove('-translate-y-full');
+        $header.classList.add('translate-y-0');
+      }
+      lastScrollY = currentScrollY;
+    });
+  });
+</script>

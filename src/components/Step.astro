@@ -1,0 +1,47 @@
+---
+interface Props {
+  number: number;
+  iconCyan: { src: string };
+  iconWhite: { src: string };
+  title: string;
+  description: string;
+  classAditional?: string;
+}
+
+const {
+  number,
+  title,
+  iconCyan,
+  iconWhite,
+  description,
+  classAditional
+} = Astro.props;
+---
+
+<article class={`step__container flex text-center h-full md:h-auto md:flex-1 md:text-left md:flex-col md:gap-8 group ${classAditional ?? ''}`}>
+  <div
+    class="anim-fade-up step__content font-bold flex flex-col items-center select-none after:border-r-2 after:border-dashed after:border-primary after:h-full md:flex-row md:before:h-0 md:before:2-full md:before:grow-1 md:after:grow-1 md:before:border-gray-300 md:before:border-t-2 md:before:border-dashed md:after:border-gray-300 md:after:border-t-2 md:after:h-0"
+  >
+    <span
+      class="flex justify-center text-lg items-center text-zinc-900 rounded-full bg-primary transition-colors duration-300 md:bg-transparent md:group-hover:bg-primary aspect-square w-12 md:border-dashed md:border-gray-300 md:border-2 md:group-hover:border-primary md:text-white md:group-hover:text-zinc-900"
+    >
+      {number}
+    </span>
+  </div>
+  <div class="flex flex-col px-6 mr-auto mb-12 anim-fade-up md:px-4 md:items-center md:mb-0 md:grow-1 md:gap-2">
+    <figure class="w-8 aspect-square relative mb-2 md:mb-0 select-none">
+      <img
+        src={iconCyan.src}
+        alt="Icon"
+        class="w-full h-auto absolute inset-0 object-cover object-center pointer-events-none md:opacity-0 md:group-hover:opacity-100"
+      />
+      <img
+        src={iconWhite.src}
+        alt="Icon"
+        class="w-full h-auto hidden absolute inset-0 object-cover object-center pointer-events-none md:block md:opacity-100 md:group-hover:opacity-0"
+      />
+    </figure>
+    <h4 class="font-medium text-primary text-clamp-title-card text-start transition-colors duration-300 select-none md:text-center md:text-white md:group-hover:text-primary">{title}</h4>
+    <p class="text-gray-300 text-start text-pretty text-clamp-paragraph select-none md:text-center">{description}</p>
+  </div>
+</article>
